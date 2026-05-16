@@ -1,0 +1,219 @@
+// src/styles/Main.less
+@import '../styles/variables';
+
+.main {
+  flex: 1;
+  background: @main-bg;
+  padding: @gap-xl @gap-xl;
+  display: flex;
+  flex-direction: column;
+  gap: @gap-xl;
+
+  // ── Summary ───────────────────────────────
+  .summary {
+    font-family: @font-body;
+    font-size: 1.3rem;
+    font-weight: 400;
+    line-height: 1.75;
+    color: @main-text;
+    border-left: 3px solid @accent;
+    padding-left: @gap-md;
+  }
+
+  // ── Section ───────────────────────────────
+  .section {
+    display: flex;
+    flex-direction: column;
+    gap: @gap-md;
+
+    &__heading {
+      font-family: @font-body;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: @accent;
+      text-transform: uppercase;
+      padding-bottom: 6px;
+      border-bottom: 2px solid @accent;
+      display: block;
+    }
+  }
+
+  // ── Company ───────────────────────────────
+  .company {
+    display: flex;
+    flex-direction: column;
+    gap: @gap-sm;
+
+    &__header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: @gap-sm;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed @border-color;
+      margin-bottom: 4px;
+    }
+
+    &__name {
+      font-family: @font-display;
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: @heading-color;
+      letter-spacing: 0.02em;
+    }
+
+    &__period {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: @accent;
+      white-space: nowrap;
+      letter-spacing: 0.04em;
+    }
+  }
+
+  // ── Role ──────────────────────────────────
+  .role {
+    padding-left: @gap-md;
+    border-left: 2px solid @role-border;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    transition: border-color @transition;
+
+    &:hover {
+      border-left-color: @accent;
+    }
+
+    &__title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: @heading-color;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+
+      .role__note {
+        font-weight: 400;
+        font-size: 0.95rem;
+        color: @muted-text;
+        text-transform: none;
+        letter-spacing: 0;
+        margin-left: 4px;
+      }
+    }
+
+    &__desc {
+      font-size: 1.25rem;
+      font-weight: 400;
+      line-height: 1.7;
+      color: #444;
+    }
+  }
+
+  // ── Education ─────────────────────────────
+  .edu-grid {
+    display: flex;
+    flex-direction: column;
+    gap: @gap-md;
+  }
+
+  .edu-card {
+    border: 1px solid @border-color;
+    border-left: 3px solid @accent;
+    border-radius: @radius-md;
+    padding: @gap-md;
+    background: #fafafa;
+
+    &__header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: @gap-sm;
+      margin-bottom: 4px;
+    }
+
+    &__institution {
+      font-family: @font-display;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: @heading-color;
+    }
+
+    &__score {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: @accent;
+    }
+
+    &__degree {
+      display: block;
+      font-size: 1rem;
+      font-weight: 600;
+      color: @muted-text;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: @gap-sm;
+    }
+
+    &__desc {
+      font-size: 1.25rem;
+      font-weight: 400;
+      line-height: 1.7;
+      color: #444;
+    }
+  }
+
+  // ── Projects ──────────────────────────────
+  .project {
+    padding-left: @gap-md;
+    border-left: 2px solid @role-border;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    transition: border-color @transition;
+
+    &:hover { border-left-color: @accent; }
+
+    &__title {
+      font-family: @font-display;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: @heading-color;
+    }
+
+    &__desc {
+      font-size: 1.25rem;
+      font-weight: 400;
+      line-height: 1.7;
+      color: #444;
+    }
+  }
+
+  // ── Achievements ──────────────────────────
+  .achievement-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    &__item {
+      font-size: 1.25rem;
+      font-weight: 400;
+      line-height: 1.6;
+      color: #444;
+      padding-left: @gap-md;
+      position: relative;
+
+      &::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0.6em;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: @accent;
+      }
+    }
+  }
+}

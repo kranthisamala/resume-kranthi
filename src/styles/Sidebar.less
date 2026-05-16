@@ -1,0 +1,130 @@
+// src/styles/Sidebar.less
+@import '../styles/variables';
+
+.sidebar {
+  width: @sidebar-width;
+  flex-shrink: 0;
+  background: @sidebar-bg;
+  color: @sidebar-text;
+  padding: @gap-xl @gap-lg;
+  display: flex;
+  flex-direction: column;
+  gap: @gap-lg;
+
+  // ── Name block ───────────────────────────
+  &__name {
+    line-height: 1;
+    margin-bottom: @gap-sm;
+
+    .first-name {
+      font-family: @font-display;
+      font-size: 3.2rem;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      color: @sidebar-text;
+      display: block;
+    }
+
+    .last-name {
+      font-family: @font-display;
+      font-size: 3.2rem;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      color: @accent;
+      display: block;
+    }
+
+    .name-divider {
+      width: 40px;
+      height: 3px;
+      background: @accent;
+      margin-top: 10px;
+      border-radius: 99px;
+    }
+  }
+
+  // ── Section ──────────────────────────────
+  &__section {
+    display: flex;
+    flex-direction: column;
+    gap: @gap-sm;
+  }
+
+  &__heading {
+    font-family: @font-body;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: @accent;
+    text-transform: uppercase;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+    margin-bottom: 2px;
+  }
+
+  // ── Contact ───────────────────────────────
+  .contact-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    &__label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      color: @accent;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+
+      i { font-size: 0.8rem; }
+    }
+
+    &__value {
+      font-size: 1.15rem;
+      font-weight: 300;
+      color: @sidebar-text;
+      padding-left: 18px; // align under label text
+      word-break: break-word;
+      line-height: 1.4;
+
+      &:hover { color: @accent; transition: color @transition; }
+    }
+  }
+
+  // ── Languages ─────────────────────────────
+  .lang-list, .hobbies-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    &__item, &__item {
+      font-size: 1.2rem;
+      font-weight: 300;
+      color: @sidebar-text;
+      padding-left: 10px;
+      border-left: 2px solid @accent;
+      line-height: 1.5;
+    }
+  }
+
+  // ── Skills ────────────────────────────────
+  .skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 2px;
+
+    .skill-tag {
+      font-size: 0.95rem;
+      font-weight: 400;
+      color: @sidebar-text;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: @radius-sm;
+      padding: 3px 9px;
+      line-height: 1.6;
+    }
+  }
+}

@@ -1,0 +1,105 @@
+// src/styles/global.less
+@import 'variables';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 10px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: @font-body;
+  background: #d8d8d8;
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  &:hover { color: @accent; }
+}
+
+// ── Print ────────────────────────────────────────────
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  body {
+    background: #fff !important;
+    padding: 0;
+    margin: 0;
+  }
+
+  .page {
+    box-shadow: none !important;
+    max-width: 100% !important;
+    width: 100%;
+  }
+
+  .sidebar {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    color-adjust: exact;
+  }
+
+  .company,
+  .edu-card,
+  .role,
+  .project {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .main {
+    gap: @gap-lg; // tighten gap slightly for print
+  }
+
+  .role {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .company {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .edu-card {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .project {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  // Page 2: Securifi starts new page (h2 is 1st child, OpenText=2nd, Worksoft=3rd, Securifi=4th)
+  .section:nth-child(2) .company:nth-child(4) {
+    page-break-before: always;
+    break-before: always;
+  }
+
+  // Page 3: Academic Projects + Achievements
+  .section:nth-child(4) {
+    page-break-before: always;
+    break-before: always;
+  }
+}
